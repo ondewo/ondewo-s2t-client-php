@@ -6,7 +6,7 @@
 #
 # php 8.4.25 and composer 2.8.12 are what the ondewo-php-proto-compiler image the stubs are generated
 # with resolves to (its php:8.4-cli and composer:2.8 bases), pinned here to the exact patch release;
-# composer.json declares php >= 8.1, and CI covers 8.1 and 8.4. The Debian variant keeps $PHPIZE_DEPS
+# composer.json declares php >= 8.2, and CI covers 8.2 and 8.4. The Debian variant keeps $PHPIZE_DEPS
 # (gcc, g++, make, autoconf, ...) installed, which `pecl install` below needs.
 FROM php:8.4.25-cli-trixie
 

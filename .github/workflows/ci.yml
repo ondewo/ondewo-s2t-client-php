@@ -87,7 +87,7 @@ jobs:
       - name: Syntax-check the hand-written PHP sources
         run: make lint_php
 
-      # composer generates the class map over all 838 committed stubs, which is also what
+      # composer generates the class map over all 88 committed stubs, which is also what
       # surfaces a duplicate class declaration.
       - name: Install the package dependencies
         run: make install_dependencies

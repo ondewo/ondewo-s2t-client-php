@@ -537,8 +537,8 @@ unless the answer is HTTP 200 or 202 (Packagist queues the crawl and usually ans
 `make ondewo_release` needs no extra step; run it directly only to finish a release that stopped after its tag
 (see [Versioning and releasing](#versioning-and-releasing)).
 
-The package was submitted to Packagist once, by hand, before 7.1.0 — that claimed the `ondewo/` vendor namespace
-for the ONDEWO account. The update API answers **404** for a package that was never submitted, so this would
+The package was submitted to Packagist once, by hand, before 7.5.0, from the ONDEWO account that owns the `ondewo/`
+vendor namespace. The update API answers **404** for a package that was never submitted, so this would
 only have to be repeated for a new package name.
 
 ### Credentials

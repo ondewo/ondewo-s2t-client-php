@@ -133,7 +133,7 @@ DEVOPS_ACCOUNT_DIR="./${DEVOPS_ACCOUNT_GIT}"
 # ---------------- PACKAGIST ----------------
 # Packagist has NO upload endpoint. It serves the tree of a git TAG of this very repository, so
 # "publishing" is the tag that `make create_release_tag` already pushes plus a ping that tells
-# Packagist to crawl it - `make publish`. The package was submitted to Packagist once, before 7.1.0
+# Packagist to crawl it - `make publish`. The package was submitted to Packagist once, before 7.5.0
 # (the update API answers 404 for a package it does not know); no release step is manual.
 # Credentials: the Packagist login name and the token from https://packagist.org/profile/
 # ("Show API token"). Both are read at runtime from the ondewo-devops-accounts repo

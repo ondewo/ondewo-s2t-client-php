@@ -35,7 +35,7 @@ make setup_developer_environment_locally
 ```
 
 That installs the submodules, resolves the composer dependencies and installs the pre-commit hooks. It, the
-native `make test` / `make ci` and every other target that calls `php` or `composer` directly need PHP >= 8.1
+native `make test` / `make ci` and every other target that calls `php` or `composer` directly need PHP >= 8.2
 with `ext-grpc` and Composer 2.x. The docker targets need only make, git, docker, perl and curl: `make build`
 regenerates the stubs in the compiler image, and `make test_via_docker` runs the test suite in the utils image
 built from `Dockerfile.utils`.
