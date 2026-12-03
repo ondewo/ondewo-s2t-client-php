@@ -10,7 +10,7 @@ use Google\Protobuf\Internal\GPBUtil;
 use Google\Protobuf\RepeatedField;
 
 /**
- * <p>Configuration of the return values of a transcribe request</p>
+ * Configuration of the return values of a transcribe request
  *
  * Generated from protobuf message <code>ondewo.s2t.TranscriptionReturnOptions</code>
  */
@@ -76,6 +76,17 @@ class TranscriptionReturnOptions extends \Google\Protobuf\Internal\Message
      * Generated from protobuf field <code>bool return_end_of_speech_candidate = 9;</code>
      */
     protected $return_end_of_speech_candidate = false;
+    /**
+     * Optional. Whether the server reports its turn decisions on a stream (see
+     * <code>TranscribeStreamResponse.turn_decision</code> for what is sent and when): why each utterance ended, and
+     * each verdict of the turn detector that kept an utterance open. Only used in TranscribeStream. Meant for
+     * diagnosis, e.g. a test console. Fixed per stream like <code>return_end_of_speech_candidate</code>: a later
+     * <code>return_options</code> block replaces every return option at once and must repeat this field. Defaults to
+     * false: no decision is sent, exactly as before this field existed.
+     *
+     * Generated from protobuf field <code>bool return_turn_decisions = 10;</code>
+     */
+    protected $return_turn_decisions = false;
 
     /**
      * Constructor.
@@ -107,6 +118,13 @@ class TranscriptionReturnOptions extends \Google\Protobuf\Internal\Message
      *           later request without <code>return_options</code> keeps it, but a later <code>return_options</code> block
      *           replaces every return option at once and must repeat this field, or the candidate stops for the rest of the
      *           stream. Defaults to false: no candidate is sent, exactly as before this field existed.
+     *     @type bool $return_turn_decisions
+     *           Optional. Whether the server reports its turn decisions on a stream (see
+     *           <code>TranscribeStreamResponse.turn_decision</code> for what is sent and when): why each utterance ended, and
+     *           each verdict of the turn detector that kept an utterance open. Only used in TranscribeStream. Meant for
+     *           diagnosis, e.g. a test console. Fixed per stream like <code>return_end_of_speech_candidate</code>: a later
+     *           <code>return_options</code> block replaces every return option at once and must repeat this field. Defaults to
+     *           false: no decision is sent, exactly as before this field existed.
      * }
      */
     public function __construct($data = NULL) {
@@ -349,6 +367,41 @@ class TranscriptionReturnOptions extends \Google\Protobuf\Internal\Message
     public function setReturnEndOfSpeechCandidate(bool $var)
     {
         $this->return_end_of_speech_candidate = $var;
+
+        return $this;
+    }
+
+    /**
+     * Optional. Whether the server reports its turn decisions on a stream (see
+     * <code>TranscribeStreamResponse.turn_decision</code> for what is sent and when): why each utterance ended, and
+     * each verdict of the turn detector that kept an utterance open. Only used in TranscribeStream. Meant for
+     * diagnosis, e.g. a test console. Fixed per stream like <code>return_end_of_speech_candidate</code>: a later
+     * <code>return_options</code> block replaces every return option at once and must repeat this field. Defaults to
+     * false: no decision is sent, exactly as before this field existed.
+     *
+     * Generated from protobuf field <code>bool return_turn_decisions = 10;</code>
+     * @return bool
+     */
+    public function getReturnTurnDecisions()
+    {
+        return $this->return_turn_decisions;
+    }
+
+    /**
+     * Optional. Whether the server reports its turn decisions on a stream (see
+     * <code>TranscribeStreamResponse.turn_decision</code> for what is sent and when): why each utterance ended, and
+     * each verdict of the turn detector that kept an utterance open. Only used in TranscribeStream. Meant for
+     * diagnosis, e.g. a test console. Fixed per stream like <code>return_end_of_speech_candidate</code>: a later
+     * <code>return_options</code> block replaces every return option at once and must repeat this field. Defaults to
+     * false: no decision is sent, exactly as before this field existed.
+     *
+     * Generated from protobuf field <code>bool return_turn_decisions = 10;</code>
+     * @param bool $var
+     * @return $this
+     */
+    public function setReturnTurnDecisions(bool $var)
+    {
+        $this->return_turn_decisions = $var;
 
         return $this;
     }

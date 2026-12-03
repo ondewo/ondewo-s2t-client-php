@@ -10,7 +10,7 @@ use Google\Protobuf\Internal\GPBUtil;
 use Google\Protobuf\RepeatedField;
 
 /**
- * <p>The response message of a stream transcription</p>
+ * The response message of a stream transcription
  *
  * Generated from protobuf message <code>ondewo.s2t.TranscribeStreamResponse</code>
  */
@@ -76,6 +76,18 @@ class TranscribeStreamResponse extends \Google\Protobuf\Internal\Message
      * Generated from protobuf field <code>bool end_of_speech_candidate = 9;</code>
      */
     protected $end_of_speech_candidate = false;
+    /**
+     * The server's decision about the caller's turn on this chunk. Sent only when the request set
+     * <code>TranscriptionReturnOptions.return_turn_decisions</code>: on every final, saying why the utterance ended,
+     * and on every chunk where the turn detector kept the utterance open (not finished, no verdict, the dictation
+     * guard, a hold), including each new verdict of a detector that is asked again while the utterance is held. With
+     * non-final results on it rides on the response the server sends for that chunk anyway; where the chunk would send
+     * nothing, one non-final response carries it with the text so far in <code>transcriptions</code>. Unset
+     * otherwise.
+     *
+     * Generated from protobuf field <code>.ondewo.s2t.TurnDecision turn_decision = 10;</code>
+     */
+    protected $turn_decision = null;
     protected $oneof_config;
 
     /**
@@ -112,6 +124,14 @@ class TranscribeStreamResponse extends \Google\Protobuf\Internal\Message
      *           one non-final response carrying the current text in <code>transcriptions</code>. It is a hint, not a commit:
      *           the utterance's final still follows, or the utterance continues if the caller resumes, and the final text may
      *           differ. Always false otherwise.
+     *     @type \Ondewo\S2t\TurnDecision $turn_decision
+     *           The server's decision about the caller's turn on this chunk. Sent only when the request set
+     *           <code>TranscriptionReturnOptions.return_turn_decisions</code>: on every final, saying why the utterance ended,
+     *           and on every chunk where the turn detector kept the utterance open (not finished, no verdict, the dictation
+     *           guard, a hold), including each new verdict of a detector that is asked again while the utterance is held. With
+     *           non-final results on it rides on the response the server sends for that chunk anyway; where the chunk would send
+     *           nothing, one non-final response carries it with the text so far in <code>transcriptions</code>. Unset
+     *           otherwise.
      *     @type \Ondewo\S2t\TranscribeRequestConfig $config
      *           The configuration for the transcription
      * }
@@ -344,6 +364,53 @@ class TranscribeStreamResponse extends \Google\Protobuf\Internal\Message
     public function setEndOfSpeechCandidate(bool $var)
     {
         $this->end_of_speech_candidate = $var;
+
+        return $this;
+    }
+
+    /**
+     * The server's decision about the caller's turn on this chunk. Sent only when the request set
+     * <code>TranscriptionReturnOptions.return_turn_decisions</code>: on every final, saying why the utterance ended,
+     * and on every chunk where the turn detector kept the utterance open (not finished, no verdict, the dictation
+     * guard, a hold), including each new verdict of a detector that is asked again while the utterance is held. With
+     * non-final results on it rides on the response the server sends for that chunk anyway; where the chunk would send
+     * nothing, one non-final response carries it with the text so far in <code>transcriptions</code>. Unset
+     * otherwise.
+     *
+     * Generated from protobuf field <code>.ondewo.s2t.TurnDecision turn_decision = 10;</code>
+     * @return \Ondewo\S2t\TurnDecision|null
+     */
+    public function getTurnDecision()
+    {
+        return $this->turn_decision;
+    }
+
+    public function hasTurnDecision()
+    {
+        return isset($this->turn_decision);
+    }
+
+    public function clearTurnDecision()
+    {
+        unset($this->turn_decision);
+    }
+
+    /**
+     * The server's decision about the caller's turn on this chunk. Sent only when the request set
+     * <code>TranscriptionReturnOptions.return_turn_decisions</code>: on every final, saying why the utterance ended,
+     * and on every chunk where the turn detector kept the utterance open (not finished, no verdict, the dictation
+     * guard, a hold), including each new verdict of a detector that is asked again while the utterance is held. With
+     * non-final results on it rides on the response the server sends for that chunk anyway; where the chunk would send
+     * nothing, one non-final response carries it with the text so far in <code>transcriptions</code>. Unset
+     * otherwise.
+     *
+     * Generated from protobuf field <code>.ondewo.s2t.TurnDecision turn_decision = 10;</code>
+     * @param \Ondewo\S2t\TurnDecision $var
+     * @return $this
+     */
+    public function setTurnDecision(\Ondewo\S2t\TurnDecision|null $var)
+    {
+        $this->turn_decision = $var;
 
         return $this;
     }

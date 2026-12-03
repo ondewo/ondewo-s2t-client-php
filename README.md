@@ -70,7 +70,7 @@ The client version tracks the ONDEWO S2T API in major and minor version, so pin 
 matches the server you talk to:
 
 ```bash
-composer require ondewo/s2t-client-php:^7.6
+composer require ondewo/s2t-client-php:^7.7
 ```
 
 or, in `composer.json`:
@@ -78,7 +78,7 @@ or, in `composer.json`:
 ```json
 {
   "require": {
-    "ondewo/s2t-client-php": "^7.6"
+    "ondewo/s2t-client-php": "^7.7"
   }
 }
 ```
