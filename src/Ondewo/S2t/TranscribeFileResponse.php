@@ -34,6 +34,13 @@ class TranscribeFileResponse extends \Google\Protobuf\Internal\Message
      * Generated from protobuf field <code>string audio_uuid = 3;</code>
      */
     protected $audio_uuid = '';
+    /**
+     * What the server's processing steps measured and decided for this file: every step of the request. Sent only
+     * when the request set <code>TranscriptionReturnOptions.return_processing_metrics</code>; unset otherwise.
+     *
+     * Generated from protobuf field <code>.ondewo.s2t.ProcessingMetrics processing_metrics = 4;</code>
+     */
+    protected $processing_metrics = null;
 
     /**
      * Constructor.
@@ -47,6 +54,9 @@ class TranscribeFileResponse extends \Google\Protobuf\Internal\Message
      *           The time the transcription took
      *     @type string $audio_uuid
      *           id of the transcribed audio file
+     *     @type \Ondewo\S2t\ProcessingMetrics $processing_metrics
+     *           What the server's processing steps measured and decided for this file: every step of the request. Sent only
+     *           when the request set <code>TranscriptionReturnOptions.return_processing_metrics</code>; unset otherwise.
      * }
      */
     public function __construct($data = NULL) {
@@ -127,6 +137,43 @@ class TranscribeFileResponse extends \Google\Protobuf\Internal\Message
     {
         GPBUtil::checkString($var, true);
         $this->audio_uuid = $var;
+
+        return $this;
+    }
+
+    /**
+     * What the server's processing steps measured and decided for this file: every step of the request. Sent only
+     * when the request set <code>TranscriptionReturnOptions.return_processing_metrics</code>; unset otherwise.
+     *
+     * Generated from protobuf field <code>.ondewo.s2t.ProcessingMetrics processing_metrics = 4;</code>
+     * @return \Ondewo\S2t\ProcessingMetrics|null
+     */
+    public function getProcessingMetrics()
+    {
+        return $this->processing_metrics;
+    }
+
+    public function hasProcessingMetrics()
+    {
+        return isset($this->processing_metrics);
+    }
+
+    public function clearProcessingMetrics()
+    {
+        unset($this->processing_metrics);
+    }
+
+    /**
+     * What the server's processing steps measured and decided for this file: every step of the request. Sent only
+     * when the request set <code>TranscriptionReturnOptions.return_processing_metrics</code>; unset otherwise.
+     *
+     * Generated from protobuf field <code>.ondewo.s2t.ProcessingMetrics processing_metrics = 4;</code>
+     * @param \Ondewo\S2t\ProcessingMetrics $var
+     * @return $this
+     */
+    public function setProcessingMetrics(\Ondewo\S2t\ProcessingMetrics|null $var)
+    {
+        $this->processing_metrics = $var;
 
         return $this;
     }

@@ -41,6 +41,16 @@ class Transcription extends \Google\Protobuf\Internal\Message
      * Generated from protobuf field <code>repeated .ondewo.s2t.TranscriptionAlternative alternatives = 4;</code>
      */
     private $alternatives;
+    /**
+     * The language the acoustic model detected in the audio of this transcription, as a locale such as
+     * &apos;de-DE&apos;. Set by acoustic models that detect the language (nemotron-3.5-asr-streaming, mainly with
+     * <code>TranscribeRequestConfig.language</code> &apos;auto&apos;: the language of the last sentence it
+     * finished, after its terminal punctuation). Empty when the model detected none (e.g. no sentence finished yet in
+     * a non-final transcription) or does not detect languages.
+     *
+     * Generated from protobuf field <code>string detected_language = 20;</code>
+     */
+    protected $detected_language = '';
 
     /**
      * Constructor.
@@ -57,6 +67,12 @@ class Transcription extends \Google\Protobuf\Internal\Message
      *           List of the words of transcription with their confidence scores and probable alternatives
      *     @type \Ondewo\S2t\TranscriptionAlternative[] $alternatives
      *           List of alternative transcriptions, confidence scores, words timings and alternative words
+     *     @type string $detected_language
+     *           The language the acoustic model detected in the audio of this transcription, as a locale such as
+     *           &apos;de-DE&apos;. Set by acoustic models that detect the language (nemotron-3.5-asr-streaming, mainly with
+     *           <code>TranscribeRequestConfig.language</code> &apos;auto&apos;: the language of the last sentence it
+     *           finished, after its terminal punctuation). Empty when the model detected none (e.g. no sentence finished yet in
+     *           a non-final transcription) or does not detect languages.
      * }
      */
     public function __construct($data = NULL) {
@@ -165,6 +181,40 @@ class Transcription extends \Google\Protobuf\Internal\Message
     {
         $arr = GPBUtil::checkRepeatedField($var, \Google\Protobuf\Internal\GPBType::MESSAGE, \Ondewo\S2t\TranscriptionAlternative::class);
         $this->alternatives = $arr;
+
+        return $this;
+    }
+
+    /**
+     * The language the acoustic model detected in the audio of this transcription, as a locale such as
+     * &apos;de-DE&apos;. Set by acoustic models that detect the language (nemotron-3.5-asr-streaming, mainly with
+     * <code>TranscribeRequestConfig.language</code> &apos;auto&apos;: the language of the last sentence it
+     * finished, after its terminal punctuation). Empty when the model detected none (e.g. no sentence finished yet in
+     * a non-final transcription) or does not detect languages.
+     *
+     * Generated from protobuf field <code>string detected_language = 20;</code>
+     * @return string
+     */
+    public function getDetectedLanguage()
+    {
+        return $this->detected_language;
+    }
+
+    /**
+     * The language the acoustic model detected in the audio of this transcription, as a locale such as
+     * &apos;de-DE&apos;. Set by acoustic models that detect the language (nemotron-3.5-asr-streaming, mainly with
+     * <code>TranscribeRequestConfig.language</code> &apos;auto&apos;: the language of the last sentence it
+     * finished, after its terminal punctuation). Empty when the model detected none (e.g. no sentence finished yet in
+     * a non-final transcription) or does not detect languages.
+     *
+     * Generated from protobuf field <code>string detected_language = 20;</code>
+     * @param string $var
+     * @return $this
+     */
+    public function setDetectedLanguage(string $var)
+    {
+        GPBUtil::checkString($var, true);
+        $this->detected_language = $var;
 
         return $this;
     }

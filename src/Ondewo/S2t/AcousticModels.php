@@ -76,6 +76,13 @@ class AcousticModels extends \Google\Protobuf\Internal\Message
      * Generated from protobuf field <code>.ondewo.s2t.Parakeet parakeet = 10;</code>
      */
     protected $parakeet = null;
+    /**
+     * Configuration for native cache-aware streaming of nemotron-3.5-asr-streaming (acoustic model type
+     * <code>nemotron_streaming</code>). Set only on a pipeline of that type; unset on every other pipeline.
+     *
+     * Generated from protobuf field <code>.ondewo.s2t.NemotronStreaming nemotron_streaming = 11;</code>
+     */
+    protected $nemotron_streaming = null;
 
     /**
      * Constructor.
@@ -103,6 +110,9 @@ class AcousticModels extends \Google\Protobuf\Internal\Message
      *           Microsoft Azure cloud service inference settings.
      *     @type \Ondewo\S2t\Parakeet $parakeet
      *           Configuration for the Parakeet model.
+     *     @type \Ondewo\S2t\NemotronStreaming $nemotron_streaming
+     *           Configuration for native cache-aware streaming of nemotron-3.5-asr-streaming (acoustic model type
+     *           <code>nemotron_streaming</code>). Set only on a pipeline of that type; unset on every other pipeline.
      * }
      */
     public function __construct($data = NULL) {
@@ -447,6 +457,43 @@ class AcousticModels extends \Google\Protobuf\Internal\Message
     public function setParakeet(\Ondewo\S2t\Parakeet|null $var)
     {
         $this->parakeet = $var;
+
+        return $this;
+    }
+
+    /**
+     * Configuration for native cache-aware streaming of nemotron-3.5-asr-streaming (acoustic model type
+     * <code>nemotron_streaming</code>). Set only on a pipeline of that type; unset on every other pipeline.
+     *
+     * Generated from protobuf field <code>.ondewo.s2t.NemotronStreaming nemotron_streaming = 11;</code>
+     * @return \Ondewo\S2t\NemotronStreaming|null
+     */
+    public function getNemotronStreaming()
+    {
+        return $this->nemotron_streaming;
+    }
+
+    public function hasNemotronStreaming()
+    {
+        return isset($this->nemotron_streaming);
+    }
+
+    public function clearNemotronStreaming()
+    {
+        unset($this->nemotron_streaming);
+    }
+
+    /**
+     * Configuration for native cache-aware streaming of nemotron-3.5-asr-streaming (acoustic model type
+     * <code>nemotron_streaming</code>). Set only on a pipeline of that type; unset on every other pipeline.
+     *
+     * Generated from protobuf field <code>.ondewo.s2t.NemotronStreaming nemotron_streaming = 11;</code>
+     * @param \Ondewo\S2t\NemotronStreaming $var
+     * @return $this
+     */
+    public function setNemotronStreaming(\Ondewo\S2t\NemotronStreaming|null $var)
+    {
+        $this->nemotron_streaming = $var;
 
         return $this;
     }

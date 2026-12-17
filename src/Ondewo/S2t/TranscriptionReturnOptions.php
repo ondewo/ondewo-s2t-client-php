@@ -87,6 +87,21 @@ class TranscriptionReturnOptions extends \Google\Protobuf\Internal\Message
      * Generated from protobuf field <code>bool return_turn_decisions = 10;</code>
      */
     protected $return_turn_decisions = false;
+    /**
+     * Optional. Whether the server reports what each of its processing steps measured and decided
+     * (<code>ProcessingMetrics</code>): audio pre-processing, voice activity detection, acoustic model calls, word
+     * timing, turn detection, target speaker detection, post-processing and the response itself, each with its
+     * latency, its score and threshold where the component has one, and its decision. Used in TranscribeStream
+     * (<code>TranscribeStreamResponse.processing_metrics</code>) and TranscribeFile
+     * (<code>TranscribeFileResponse.processing_metrics</code>). Meant for diagnosis and benchmarks; the server measures
+     * with timers only and makes no extra model call for it. Fixed per stream like
+     * <code>return_end_of_speech_candidate</code>: a later <code>return_options</code> block replaces every return
+     * option at once and must repeat this field. Defaults to false: no metrics are collected or sent, exactly as
+     * before this field existed. (Field 10 is <code>return_turn_decisions</code> of ondewo-s2t-api 7.7.0.)
+     *
+     * Generated from protobuf field <code>bool return_processing_metrics = 11;</code>
+     */
+    protected $return_processing_metrics = false;
 
     /**
      * Constructor.
@@ -125,6 +140,17 @@ class TranscriptionReturnOptions extends \Google\Protobuf\Internal\Message
      *           diagnosis, e.g. a test console. Fixed per stream like <code>return_end_of_speech_candidate</code>: a later
      *           <code>return_options</code> block replaces every return option at once and must repeat this field. Defaults to
      *           false: no decision is sent, exactly as before this field existed.
+     *     @type bool $return_processing_metrics
+     *           Optional. Whether the server reports what each of its processing steps measured and decided
+     *           (<code>ProcessingMetrics</code>): audio pre-processing, voice activity detection, acoustic model calls, word
+     *           timing, turn detection, target speaker detection, post-processing and the response itself, each with its
+     *           latency, its score and threshold where the component has one, and its decision. Used in TranscribeStream
+     *           (<code>TranscribeStreamResponse.processing_metrics</code>) and TranscribeFile
+     *           (<code>TranscribeFileResponse.processing_metrics</code>). Meant for diagnosis and benchmarks; the server measures
+     *           with timers only and makes no extra model call for it. Fixed per stream like
+     *           <code>return_end_of_speech_candidate</code>: a later <code>return_options</code> block replaces every return
+     *           option at once and must repeat this field. Defaults to false: no metrics are collected or sent, exactly as
+     *           before this field existed. (Field 10 is <code>return_turn_decisions</code> of ondewo-s2t-api 7.7.0.)
      * }
      */
     public function __construct($data = NULL) {
@@ -402,6 +428,49 @@ class TranscriptionReturnOptions extends \Google\Protobuf\Internal\Message
     public function setReturnTurnDecisions(bool $var)
     {
         $this->return_turn_decisions = $var;
+
+        return $this;
+    }
+
+    /**
+     * Optional. Whether the server reports what each of its processing steps measured and decided
+     * (<code>ProcessingMetrics</code>): audio pre-processing, voice activity detection, acoustic model calls, word
+     * timing, turn detection, target speaker detection, post-processing and the response itself, each with its
+     * latency, its score and threshold where the component has one, and its decision. Used in TranscribeStream
+     * (<code>TranscribeStreamResponse.processing_metrics</code>) and TranscribeFile
+     * (<code>TranscribeFileResponse.processing_metrics</code>). Meant for diagnosis and benchmarks; the server measures
+     * with timers only and makes no extra model call for it. Fixed per stream like
+     * <code>return_end_of_speech_candidate</code>: a later <code>return_options</code> block replaces every return
+     * option at once and must repeat this field. Defaults to false: no metrics are collected or sent, exactly as
+     * before this field existed. (Field 10 is <code>return_turn_decisions</code> of ondewo-s2t-api 7.7.0.)
+     *
+     * Generated from protobuf field <code>bool return_processing_metrics = 11;</code>
+     * @return bool
+     */
+    public function getReturnProcessingMetrics()
+    {
+        return $this->return_processing_metrics;
+    }
+
+    /**
+     * Optional. Whether the server reports what each of its processing steps measured and decided
+     * (<code>ProcessingMetrics</code>): audio pre-processing, voice activity detection, acoustic model calls, word
+     * timing, turn detection, target speaker detection, post-processing and the response itself, each with its
+     * latency, its score and threshold where the component has one, and its decision. Used in TranscribeStream
+     * (<code>TranscribeStreamResponse.processing_metrics</code>) and TranscribeFile
+     * (<code>TranscribeFileResponse.processing_metrics</code>). Meant for diagnosis and benchmarks; the server measures
+     * with timers only and makes no extra model call for it. Fixed per stream like
+     * <code>return_end_of_speech_candidate</code>: a later <code>return_options</code> block replaces every return
+     * option at once and must repeat this field. Defaults to false: no metrics are collected or sent, exactly as
+     * before this field existed. (Field 10 is <code>return_turn_decisions</code> of ondewo-s2t-api 7.7.0.)
+     *
+     * Generated from protobuf field <code>bool return_processing_metrics = 11;</code>
+     * @param bool $var
+     * @return $this
+     */
+    public function setReturnProcessingMetrics(bool $var)
+    {
+        $this->return_processing_metrics = $var;
 
         return $this;
     }

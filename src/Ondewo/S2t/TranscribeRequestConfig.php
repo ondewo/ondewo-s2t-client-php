@@ -29,7 +29,11 @@ class TranscribeRequestConfig extends \Google\Protobuf\Internal\Message
      */
     protected $decoding = 0;
     /**
-     * Optional. Specify language of transcription to return
+     * Optional. Specify language of transcription to return. For a multilingual acoustic model the language of the
+     * audio: a locale such as &apos;de-DE&apos; (nemotron-3.5-asr-streaming: one of its 40 locales, or a bare code such
+     * as &apos;de&apos;). Nemotron also takes &apos;auto&apos;: the model detects the language itself and every
+     * transcription returns it in <code>Transcription.detected_language</code>. Unset: the language of the pipeline.
+     * A language the acoustic model does not support is refused (INVALID_ARGUMENT).
      *
      * Generated from protobuf field <code>optional string language = 9;</code>
      */
@@ -83,6 +87,19 @@ class TranscribeRequestConfig extends \Google\Protobuf\Internal\Message
      * Generated from protobuf field <code>optional .ondewo.s2t.S2tCloudProviderConfig s2t_cloud_provider_config = 12;</code>
      */
     protected $s2t_cloud_provider_config = null;
+    /**
+     * Optional. The lookahead of a streaming acoustic model: its right attention context in encoder frames, which sets
+     * the size of the audio chunk the model needs before it emits text, and so its latency (the larger, the more
+     * accurate). nemotron-3.5-asr-streaming (pipelines of acoustic model type <code>nemotron_streaming</code>, and
+     * type <code>parakeet</code> pipelines served by a nemotron Triton model) has 80 ms frames and supports
+     * 0 (80 ms chunk), 1 (160 ms), 3 (320 ms), 6 (560 ms) and 13 (1120 ms). Unset: the lookahead of the pipeline.
+     * A value the acoustic model does not support, or any value for an acoustic model without a lookahead, is
+     * refused (INVALID_ARGUMENT). Not to be confused with <code>UtteranceDetectionOptions.min_audio_chunk_size</code>,
+     * the cadence at which the server processes the audio of a stream.
+     *
+     * Generated from protobuf field <code>optional int64 acoustic_model_lookahead = 20;</code>
+     */
+    protected $acoustic_model_lookahead = null;
     protected $oneof_language_model_name;
     protected $oneof_post_processing;
     protected $oneof_utterance_detection;
@@ -106,11 +123,28 @@ class TranscribeRequestConfig extends \Google\Protobuf\Internal\Message
      *     @type \Ondewo\S2t\UtteranceDetectionOptions $utterance_detection
      *           The utterance detection options
      *     @type \Ondewo\S2t\Pyannote $pyannote
-     *           Voice activity detection with pyannote
+     *           Voice activity detection with pyannote. Applies when the voice activity detection of the pipeline is
+     *           Pyannote. On a pipeline whose voice activity detection is Silero the server ignores these options (it logs a
+     *           warning) and keeps the pipeline&apos;s Silero settings: send <code>silero</code> there.
+     *     @type \Ondewo\S2t\Silero $silero
+     *           Voice activity detection with silero. Applies when the voice activity detection of the pipeline is
+     *           Silero (e.g. the native nemotron streaming pipelines). Each field that is set overrides the pipeline value
+     *           for this request, an unset optional field keeps the pipeline value: <code>threshold</code> (in [0, 1]),
+     *           <code>min_speech_duration_ms</code>, <code>min_silence_duration_ms</code> and <code>speech_pad_ms</code>
+     *           (each &gt;= 0); a value out of range is refused (INVALID_ARGUMENT). <code>min_silence_duration_ms</code> also
+     *           sets the silence after which the server ends an utterance and the lower bound of the hold after a turn
+     *           judged not finished, as <code>Pyannote.min_duration_off</code> does on a Pyannote pipeline. <code>model_name</code>,
+     *           <code>min_audio_size</code>, <code>triton_server_host</code> and <code>triton_server_port</code> are not read
+     *           from a request: the pipeline&apos;s are used. On a pipeline whose voice activity detection is Pyannote these
+     *           options are refused (INVALID_ARGUMENT): send <code>pyannote</code> there.
      *     @type \Ondewo\S2t\TranscriptionReturnOptions $return_options
      *           The transcribe return options
      *     @type string $language
-     *           Optional. Specify language of transcription to return
+     *           Optional. Specify language of transcription to return. For a multilingual acoustic model the language of the
+     *           audio: a locale such as &apos;de-DE&apos; (nemotron-3.5-asr-streaming: one of its 40 locales, or a bare code such
+     *           as &apos;de&apos;). Nemotron also takes &apos;auto&apos;: the model detects the language itself and every
+     *           transcription returns it in <code>Transcription.detected_language</code>. Unset: the language of the pipeline.
+     *           A language the acoustic model does not support is refused (INVALID_ARGUMENT).
      *     @type string $task
      *           Optional. Specify task of s2t model, e.g. &apos;transcribe&apos; and &apos;translate&apos;
      *     @type \Google\Protobuf\Struct $s2t_service_config
@@ -148,6 +182,15 @@ class TranscribeRequestConfig extends \Google\Protobuf\Internal\Message
      *     @type \Ondewo\S2t\S2tCloudProviderConfig $s2t_cloud_provider_config
      *           Optional. Defines the cloud provider&apos;s specific configuration for using speech to text cloud services.
      *           The default value is None.
+     *     @type int|string $acoustic_model_lookahead
+     *           Optional. The lookahead of a streaming acoustic model: its right attention context in encoder frames, which sets
+     *           the size of the audio chunk the model needs before it emits text, and so its latency (the larger, the more
+     *           accurate). nemotron-3.5-asr-streaming (pipelines of acoustic model type <code>nemotron_streaming</code>, and
+     *           type <code>parakeet</code> pipelines served by a nemotron Triton model) has 80 ms frames and supports
+     *           0 (80 ms chunk), 1 (160 ms), 3 (320 ms), 6 (560 ms) and 13 (1120 ms). Unset: the lookahead of the pipeline.
+     *           A value the acoustic model does not support, or any value for an acoustic model without a lookahead, is
+     *           refused (INVALID_ARGUMENT). Not to be confused with <code>UtteranceDetectionOptions.min_audio_chunk_size</code>,
+     *           the cadence at which the server processes the audio of a stream.
      * }
      */
     public function __construct($data = NULL) {
@@ -299,7 +342,9 @@ class TranscribeRequestConfig extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * Voice activity detection with pyannote
+     * Voice activity detection with pyannote. Applies when the voice activity detection of the pipeline is
+     * Pyannote. On a pipeline whose voice activity detection is Silero the server ignores these options (it logs a
+     * warning) and keeps the pipeline&apos;s Silero settings: send <code>silero</code> there.
      *
      * Generated from protobuf field <code>.ondewo.s2t.Pyannote pyannote = 6;</code>
      * @return \Ondewo\S2t\Pyannote|null
@@ -315,7 +360,9 @@ class TranscribeRequestConfig extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * Voice activity detection with pyannote
+     * Voice activity detection with pyannote. Applies when the voice activity detection of the pipeline is
+     * Pyannote. On a pipeline whose voice activity detection is Silero the server ignores these options (it logs a
+     * warning) and keeps the pipeline&apos;s Silero settings: send <code>silero</code> there.
      *
      * Generated from protobuf field <code>.ondewo.s2t.Pyannote pyannote = 6;</code>
      * @param \Ondewo\S2t\Pyannote $var
@@ -324,6 +371,54 @@ class TranscribeRequestConfig extends \Google\Protobuf\Internal\Message
     public function setPyannote(\Ondewo\S2t\Pyannote|null $var)
     {
         $this->writeOneof(6, $var);
+
+        return $this;
+    }
+
+    /**
+     * Voice activity detection with silero. Applies when the voice activity detection of the pipeline is
+     * Silero (e.g. the native nemotron streaming pipelines). Each field that is set overrides the pipeline value
+     * for this request, an unset optional field keeps the pipeline value: <code>threshold</code> (in [0, 1]),
+     * <code>min_speech_duration_ms</code>, <code>min_silence_duration_ms</code> and <code>speech_pad_ms</code>
+     * (each &gt;= 0); a value out of range is refused (INVALID_ARGUMENT). <code>min_silence_duration_ms</code> also
+     * sets the silence after which the server ends an utterance and the lower bound of the hold after a turn
+     * judged not finished, as <code>Pyannote.min_duration_off</code> does on a Pyannote pipeline. <code>model_name</code>,
+     * <code>min_audio_size</code>, <code>triton_server_host</code> and <code>triton_server_port</code> are not read
+     * from a request: the pipeline&apos;s are used. On a pipeline whose voice activity detection is Pyannote these
+     * options are refused (INVALID_ARGUMENT): send <code>pyannote</code> there.
+     *
+     * Generated from protobuf field <code>.ondewo.s2t.Silero silero = 13;</code>
+     * @return \Ondewo\S2t\Silero|null
+     */
+    public function getSilero()
+    {
+        return $this->readOneof(13);
+    }
+
+    public function hasSilero()
+    {
+        return $this->hasOneof(13);
+    }
+
+    /**
+     * Voice activity detection with silero. Applies when the voice activity detection of the pipeline is
+     * Silero (e.g. the native nemotron streaming pipelines). Each field that is set overrides the pipeline value
+     * for this request, an unset optional field keeps the pipeline value: <code>threshold</code> (in [0, 1]),
+     * <code>min_speech_duration_ms</code>, <code>min_silence_duration_ms</code> and <code>speech_pad_ms</code>
+     * (each &gt;= 0); a value out of range is refused (INVALID_ARGUMENT). <code>min_silence_duration_ms</code> also
+     * sets the silence after which the server ends an utterance and the lower bound of the hold after a turn
+     * judged not finished, as <code>Pyannote.min_duration_off</code> does on a Pyannote pipeline. <code>model_name</code>,
+     * <code>min_audio_size</code>, <code>triton_server_host</code> and <code>triton_server_port</code> are not read
+     * from a request: the pipeline&apos;s are used. On a pipeline whose voice activity detection is Pyannote these
+     * options are refused (INVALID_ARGUMENT): send <code>pyannote</code> there.
+     *
+     * Generated from protobuf field <code>.ondewo.s2t.Silero silero = 13;</code>
+     * @param \Ondewo\S2t\Silero $var
+     * @return $this
+     */
+    public function setSilero(\Ondewo\S2t\Silero|null $var)
+    {
+        $this->writeOneof(13, $var);
 
         return $this;
     }
@@ -359,7 +454,11 @@ class TranscribeRequestConfig extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * Optional. Specify language of transcription to return
+     * Optional. Specify language of transcription to return. For a multilingual acoustic model the language of the
+     * audio: a locale such as &apos;de-DE&apos; (nemotron-3.5-asr-streaming: one of its 40 locales, or a bare code such
+     * as &apos;de&apos;). Nemotron also takes &apos;auto&apos;: the model detects the language itself and every
+     * transcription returns it in <code>Transcription.detected_language</code>. Unset: the language of the pipeline.
+     * A language the acoustic model does not support is refused (INVALID_ARGUMENT).
      *
      * Generated from protobuf field <code>optional string language = 9;</code>
      * @return string
@@ -380,7 +479,11 @@ class TranscribeRequestConfig extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * Optional. Specify language of transcription to return
+     * Optional. Specify language of transcription to return. For a multilingual acoustic model the language of the
+     * audio: a locale such as &apos;de-DE&apos; (nemotron-3.5-asr-streaming: one of its 40 locales, or a bare code such
+     * as &apos;de&apos;). Nemotron also takes &apos;auto&apos;: the model detects the language itself and every
+     * transcription returns it in <code>Transcription.detected_language</code>. Unset: the language of the pipeline.
+     * A language the acoustic model does not support is refused (INVALID_ARGUMENT).
      *
      * Generated from protobuf field <code>optional string language = 9;</code>
      * @param string $var
@@ -558,6 +661,56 @@ class TranscribeRequestConfig extends \Google\Protobuf\Internal\Message
     public function setS2TCloudProviderConfig(\Ondewo\S2t\S2tCloudProviderConfig|null $var)
     {
         $this->s2t_cloud_provider_config = $var;
+
+        return $this;
+    }
+
+    /**
+     * Optional. The lookahead of a streaming acoustic model: its right attention context in encoder frames, which sets
+     * the size of the audio chunk the model needs before it emits text, and so its latency (the larger, the more
+     * accurate). nemotron-3.5-asr-streaming (pipelines of acoustic model type <code>nemotron_streaming</code>, and
+     * type <code>parakeet</code> pipelines served by a nemotron Triton model) has 80 ms frames and supports
+     * 0 (80 ms chunk), 1 (160 ms), 3 (320 ms), 6 (560 ms) and 13 (1120 ms). Unset: the lookahead of the pipeline.
+     * A value the acoustic model does not support, or any value for an acoustic model without a lookahead, is
+     * refused (INVALID_ARGUMENT). Not to be confused with <code>UtteranceDetectionOptions.min_audio_chunk_size</code>,
+     * the cadence at which the server processes the audio of a stream.
+     *
+     * Generated from protobuf field <code>optional int64 acoustic_model_lookahead = 20;</code>
+     * @return int|string
+     */
+    public function getAcousticModelLookahead()
+    {
+        return isset($this->acoustic_model_lookahead) ? $this->acoustic_model_lookahead : GPBUtil::compatibleInt64(0, '0');
+    }
+
+    public function hasAcousticModelLookahead()
+    {
+        return isset($this->acoustic_model_lookahead);
+    }
+
+    public function clearAcousticModelLookahead()
+    {
+        unset($this->acoustic_model_lookahead);
+    }
+
+    /**
+     * Optional. The lookahead of a streaming acoustic model: its right attention context in encoder frames, which sets
+     * the size of the audio chunk the model needs before it emits text, and so its latency (the larger, the more
+     * accurate). nemotron-3.5-asr-streaming (pipelines of acoustic model type <code>nemotron_streaming</code>, and
+     * type <code>parakeet</code> pipelines served by a nemotron Triton model) has 80 ms frames and supports
+     * 0 (80 ms chunk), 1 (160 ms), 3 (320 ms), 6 (560 ms) and 13 (1120 ms). Unset: the lookahead of the pipeline.
+     * A value the acoustic model does not support, or any value for an acoustic model without a lookahead, is
+     * refused (INVALID_ARGUMENT). Not to be confused with <code>UtteranceDetectionOptions.min_audio_chunk_size</code>,
+     * the cadence at which the server processes the audio of a stream.
+     *
+     * Generated from protobuf field <code>optional int64 acoustic_model_lookahead = 20;</code>
+     * @param int|string $var
+     * @return $this
+     */
+    public function setAcousticModelLookahead(int|string $var)
+    {
+        GPBUtil::checkInt64($var);
+        $this->acoustic_model_lookahead = $var;
 
         return $this;
     }
